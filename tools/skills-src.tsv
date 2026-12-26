@@ -1,0 +1,53 @@
+anthropics/skills	綜合設計	官方範例集，含前端設計、網頁測試、主題配色	1	部分 skill 附執行程式與一包壓縮元件；根目錄沒有授權檔，授權要看各資料夾
+vercel-labs/web-interface-guidelines	元件規範	上百條網頁介面準則，互動、動畫、排版、表單都有	1	安裝腳本會從網路抓檔，並寫進好幾個 AI 工具的全域設定；直接讀 README 就好
+vercel-labs/agent-skills	元件規範	React 寫法、轉場、介面準則檢查	1	含部署到 Vercel 的 skill，會動到你的帳號；只挑要用的裝。根目錄沒有授權檔
+carmahhawwari/ui-design-brain	元件規範	60 多種元件的用途、別名與做法	0	
+emilkowalski/skills	動畫	動畫該不該做、用什麼曲線、多快	0	
+jakubkrehel/make-interfaces-feel-better	元件規範	修掉「怪怪的」小地方：圓角、對齊、回饋	0	
+raphaelsalaja/userinterface-wiki	元件規範	動畫、排版、圖示等 11 類介面守則	0	只需要 skills 資料夾；整個網站專案安裝時會執行 postinstall
+ibelick/ui-skills	綜合設計	設計工程師的 skill 目錄與查詢工具	1	指令列工具會從網路抓別人的 skill 來用，抓到的內容要自己再檢查
+Leonxlnx/taste-skill	綜合設計	避免千篇一律的 AI 風格，含瀏覽器檢查	1	內建 Stop hook，每次回答結束都會自動跑程式
+pbakaus/impeccable	綜合設計	設計、評論、修整介面的一整套指令	2	啟動器會從網路下載編譯好的程式（有核對檢查碼）再執行，還有開場和存檔後的自動 hook；這次沒有檢查那個程式的內容
+nextlevelbuilder/ui-ux-pro-max-skill	綜合設計	風格、配色、字型搭配資料庫	1	附的 stack 設定放寬權限，還會用 npx 抓最新版 MCP；不要複製那個資料夾。生圖功能要 Google 金鑰
+Nutlope/hallmark	綜合設計	讓新網站看起來有人設計過	1	附 hook 安裝腳本，執行了會改 settings.json；生圖和抓網站主題的腳本會連網
+miqdadbadjuber/anti-slop	綜合設計	過濾 AI 味介面與文案的規則	1	附安裝精靈和檢查腳本，會存全域偏好
+erkamyaman/unslop-anything	綜合設計	找出並修掉像 AI 做的介面，網頁和 App 都有	1	可選的 hook 指令會改 settings.json；偵測器程式很大，未逐行看完
+Ilm-Alan/frontend-design	綜合設計	八種美感方向，配色、字體、版面一致	0	
+MickeyAlton33/web-designer-plugin	綜合設計	從 38 個網站整理的 48 種版型手法	0	
+Moddingflow/better-design	綜合設計	從產品本身推出美術方向，附版面檢查	1	附 Python 檢查腳本，只在本機跑
+smokeeaasd/flawless-ui-ux	綜合設計	先問清楚產品，再設計介面	1	附幾支本機腳本
+arhamhi/oxfords	綜合設計	樸素耐看、沒有花招的介面	1	附本機檢查腳本
+oil-oil/oil-ui	綜合設計	一次給三個設計方向並排比較，有中文說明	1	會連網檢查更新，可設 OIL_NO_UPDATE_CHECK 關掉
+alchaincyf/huashu-design	綜合設計	中文的高保真原型、落地頁、簡報、資訊圖	1	附多支腳本，部分會連網抓圖
+zanwei/design-dna	設計系統	把參考網站拆成可量化的設計特徵	0	repo 內另有少量程式，skill 本身是文字
+julianoczkowski/designer-skills	設計系統	從需求、切任務到檢查的設計流程	0	
+bencium/bencium-marketplace	綜合設計	設計與思考方法合集	2	其中 emotion-statusline 會讀整段對話紀錄再送給模型分析；其他多為文字，請挑著裝
+aladicf/better-web-ui	元件規範	數量很多的介面細項 skill	1	已進入維護模式；授權是改過的 MIT，禁止當成專屬產品販售
+uxpilot-ai/frontend-design-skill	特定工具	先畫畫面再寫程式	2	必須登入 UX Pilot 外部服務，設計內容會傳出去
+bergside/typeui	特定工具	品牌套件與版面提示詞	2	主要靠遠端 MCP 伺服器，需求內容會傳到對方主機；授權不是標準條款
+google-labs-code/stitch-skills	特定工具	把 Google Stitch 的設計轉成元件	1	會上傳檔案到 Stitch，需要金鑰
+mattbx/shadcn-skills	特定工具	找 shadcn 現成元件，不用重寫	0	照它建議安裝元件時，仍要看來源
+Dammyjay93/interface-design	設計系統	後台、工具類介面的一致性與記憶	0	
+dembrandt/dembrandt-skills	設計系統	配色、密度、間距、狀態等細分主題	1	附的 MCP 會用 npx 下載固定版本的程式；純文字 skill 可以單獨用
+plugin87/ux-ui-agent-skills	設計系統	設計系統與無障礙檢查，附大量參考	1	以外掛安裝時，開場、存檔、結束都會自動跑 hook
+Owl-Listener/designer-skills	設計系統	研究、UX 法則、設計系統，涵蓋整個設計流程	0	repo 另有程式，skill 本身是文字
+wondelai/skills	綜合設計	把商業與設計書的方法做成 skill	0	數量多，挑設計類的裝就好；repo 有大量捷徑檔
+Community-Access/accessibility-agents	無障礙	WCAG 2.2 AA 檢查，分工很細	1	以外掛安裝時，每次輸入和改檔前後都會自動跑 hook；附的 MCP 工具可能連到外部服務
+fecarrico/A11Y.md	無障礙	把無障礙規則寫成專案共用文件	0	沒有 SKILL.md，是可以放進專案的規範文件
+xrnavigation/web-a11y-plugin	無障礙	逐一對照 W3C 元件模式	0	很新、很少人用，也沒有授權檔；當閱讀資料就好
+airowe/claude-a11y-skill	無障礙	跑 axe 等工具做網站檢查	0	很小的專案，沒有授權檔
+addyosmani/web-quality-skills	無障礙	效能、無障礙、SEO，依 Lighthouse 檢查	1	附一支本機腳本
+greensock/gsap-skills	動畫	GSAP 官方，時間軸、捲動觸發寫法	0	只有範例專案才需要 npm 安裝
+LottieFiles/motion-design-skill	動畫	動畫時間、曲線、編排原則	0	要求輸出影片時會建議接外部服務，可以不接
+kylezantos/design-motion-principles	動畫	做動態元件，或檢查現有動畫	0	
+199-biotechnologies/motion-dev-animations-skill	動畫	Motion（原 Framer Motion）寫法	0	
+oil-oil/oil-motion	動畫	跟著捲動和指標動的網頁動畫，有中文說明	1	生成圖片影片會連到第三方 API，需要金鑰、可能收費
+nateherkai/scroll-craft	動畫	捲動說故事的品牌首頁	1	生成圖片影片的腳本會把檔案上傳到第三方 API，需要金鑰、可能收費
+CloudAI-X/threejs-skills	動畫	Three.js 場景、材質、燈光、動畫	0	
+freshtechbro/claudedesignskills	動畫	GSAP、Three.js、Babylon.js 等動畫與 3D 工具合集	1	附 22 個壓縮檔，這次沒有解開檢查；用資料夾版，不要用壓縮檔
+cathrynlavery/diagram-design	特定工具	流程圖、架構圖等有品牌感的圖表	1	附轉檔與檢查腳本
+VoltAgent/awesome-design-md	設計系統	Apple 等品牌網站的設計整理成 DESIGN.md，給 AI 照著做	0	是第三方分析，不是 Apple 官方規範；別拿品牌的商標、字型和產品圖來用
+bilalgursen/liquid-glass	特定工具	React 液態玻璃元件，按鈕、頁籤、選單、對話框	1	安裝時從作者自己的網站抓元件，還會加裝測試版套件；要 React 19
+0kzh/glisse	特定工具	React 液態玻璃元件，iOS 26 風格	0	只有 Chrome 系瀏覽器能折彎整頁背景，其他要先標記背景圖
+konstaui/konsta	特定工具	iOS 風格手機元件，支援 React、Vue、Svelte	0	是元件庫，沒有 skill；要搭配 Tailwind
+framework7io/framework7	特定工具	用 HTML 做 iOS、Android App 介面	0	是元件庫，沒有 skill

@@ -1,0 +1,141 @@
+// 極端資料、修毛病、動畫名詞、已安裝的 skill
+// 極端資料：元件編號:[要看什麼, [原文, 換成], …]，換的是資料，不動版面
+const LN='亞歷珊卓．維希涅芙斯卡－科瓦爾奇克',LM='bartholomew.fitzgerald@northwind-industries-holdings.example.com';
+const WORST={
+'btn-hierarchy':['字很長時，按鈕會換行，不會衝出畫面',['儲存變更','Benachrichtigungseinstellungen speichern'],['>預覽','>先看看改完在手機和電腦上會變成什麼樣子'],['取消','否']],
+'btn-toggle':['數字破百萬，按鈕還是完整',['128','1,284,300']],
+'nv-tabs':['頁籤太多、太長時，可以左右捲',['>介紹','>完整商品介紹與使用情境'],['>規格','>尺寸、重量與材質規格'],['>評價','>評價（12,843）'],['手沖壺，細口好控制水流。','']],
+'nv-crumb':['最後一層很長時會換行',['咖啡器具','咖啡器具、濾杯與周邊配件'],['>手沖壺','>職人手作限量款不鏽鋼細口手沖壺（附溫度計）']],
+'nv-steps':['步驟名稱長短不一，圓圈仍對齊',['運送','選擇運送方式與時段'],['付款','付'],['完成','完成並寄出通知']],
+'nv-side':['選單文字太長會截斷，滑過看得到全名',['title="訂單">','title="訂單、退貨與客服紀錄查詢">'],['<span>訂單','<span>訂單、退貨與客服紀錄查詢'],['<span>顧客','<span>客']],
+'dt-card':['標題很長、沒有說明，卡片還是整齊',['晨霧步道','能高越嶺國家步道東段，含天池山莊到奇萊登山口支線'],['2 小時，適合帶小孩',''],['夕陽稜線','島'],['5 小時，要帶頭燈','1,284 小時，要帶頭燈、睡袋、爐具、雨衣、備用電池']],
+'dt-list':['長名字、沒有訊息、沒有姓名只有信箱',['林小雨',LN],['陳大文',LM],['報價單已更新',''],['社區管委會','J'],['>10:24','>2019 年 12 月 31 日'],['本月停水通知','https://example.com/workspaces/acme/projects/q3-launch/docs/9f8e7d6c5b4a']],
+'dt-stat':['一個破千萬，一個是零',['1,284','12,345,678'],['比上週多 12%','比上週多 98,765%'],['3.2','0'],['比上週快 0.6 分鐘','和上週一樣']],
+'dt-badge':['狀態文字很長時，標籤怎麼排',['已付款','已退回，等待對方重新確認付款帳號'],['待出貨','待'],['草稿','Zahlungsbestätigung ausstehend']],
+'dt-avatar':['表情符號、英文，還有破千的人數',['>雨','>🦊'],['>文','>Ó'],['+5','+1k'],['其他 5 人','其他 1,284 人']],
+'dt-timeline':['文字很長、沒有說明',['抵達轉運站','抵達桃園市大園區國際物流轉運中心第二倉儲大樓'],['包裹交給物流公司',''],['司機已出發，預計中午前送達','司機已出發。因為道路施工和連假車流，預計會晚 1 到 3 天，送達前會再打電話給你']],
+'dt-comments':['長名字、長網址、一個字的留言',['<b>小雨','<b>'+LN],['第二段的數字是不是要更新？','https://example.com/workspaces/acme/projects/q3-launch/docs/9f8e7d6c5b4a?tab=comments'],['對，我改好了。','好']],
+'dt-dl':['超長編號、信箱和地址',['A-20418','9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f'],['林小雨',LN],['信用卡，末四碼 1234',LM],['未填寫','管理員週日不在，請放門口左邊的藍色櫃子，密碼會用簡訊傳']],
+'dt-bars':['分類名稱很長，還有 0%',['<span>小說','<span>翻譯文學與世界經典'],['<span>其他','<span>未分類'],['width:22.22222222222222%','width:0'],['<b>8%','<b>0%']],
+'dt-accordion':['問題很長時，箭頭不會被擠掉',['可以退貨嗎','如果我在連假期間下單，商品有瑕疵，但包裝已經丟掉了，還可以退貨嗎'],['多久會到','到？']],
+'dt-compare':['欄位很長時，表格自己捲，整頁不動',['>個人','>個人免費體驗方案'],['>團隊','>跨部門團隊與外部協作夥伴'],['共同編輯','多人同時編輯與留言'],['200 GB','1,048,576 GB']],
+'fb-alert':['長訊息和裡面的長網址',['週末送件，下週一開始處理。','週末與國定假日送件，會從下一個工作天開始處理。詳細說明：https://example.com/help/processing-time-on-holidays-and-weekends-2026'],['付款完成，收據已寄出。','好']],
+'fb-success':['長信箱不會撐破卡片',['amy@example.com',LM],['B-1042','9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f']],
+'fb-badge':['數量破百，只顯示 99+',['>3<','>99+<'],['有 3 則','有 1,284 則']],
+'fb-banner':['公告很長時，關閉鈕還在原位',['系統維護','資料庫升級、付款系統更新與會員點數重新計算維護'],['，期間無法結帳。','，期間無法結帳、查詢訂單、修改會員資料或使用點數。已經送出的訂單不受影響。']],
+'ov-popover':['先點按鈕打開，看長名字怎麼換行',['林小雨',LN],['插畫師，住在台南',''],['</svg>小雨','</svg>'+LN]],
+'md-file':['很長的檔名會換行，不蓋到下載圖示',['114 學年度校外教學同意書.pdf','IMG_20250914_183022_HDR_portrait_edited_edited_第三次修改_最終版_真的最終版.pdf'],['240 KB','12,345,678 KB']],
+'md-quote':['引言很長，或只有一個字',['先讓它能用，再讓它好用，最後才讓它好看。','我們花了三年才明白，使用者不是不會用，而是我們把最重要的東西藏在第三層選單裡，還怪他們沒有看說明書。']],
+'bk-cta':['標題很長時，按鈕會掉到下一行',['先試教一堂再決定','不確定適不適合你的孩子？先免費試教一堂，老師會寫一份學習建議給你帶回家'],['預約試教','立刻預約離家最近的教室']],
+'bk-features':['有的很長，有的沒有說明',['當天也能約','當天、隔天、週末、國定假日和颱風天過後都能約'],['每次都認得你','']],
+'bk-pricing':['價格破百萬，也不會撐破',['data-p="900"','data-p="1280000"'],['權限管理','依部門、職級、專案和時間分開設定的權限管理'],['3 個專案','無限']],
+'bk-testimonial':['一則超長、一則只有兩個字',['以前排班要一個晚上，現在十分鐘。','以前每個月底都要留下來排班，三個人對著一張試算表，改了又改，最後還是有人被排到同一天休假。現在十分鐘。'],['新人第一天就會用，不用我教。','好用'],['示範姓名 A',LN]],
+'bk-team':['長名字、一個字、沒有職稱',['<b>阿佳','<b>'+LN],['帶團、排路線','戶外活動規劃與高山嚮導'],['<b>小林','<b>J'],['裝備與維修','']]
+};
+const worst=o=>({...o,h:WORST[o.id].slice(1).reduce((h,[a,b])=>h.split(a).join(b),o.h)});
+
+// 修毛病：n 症狀 q 別種說法 w 原因 h 示範 s 共用樣式 b 壞的樣式 x 好的樣式 cb/cg 另外指定要顯示的程式碼
+// p：phone＝電腦上是模擬；a：重現鈕的字（空的就沒有按鈕）；i：操作提示；r：出處的 skill
+const PH='.ph{position:relative;height:230px;max-width:230px;margin:auto;border:5px solid var(--f);border-radius:24px;overflow:hidden;background:var(--s)}.pg{padding:14px}';
+const FIXG=[['phone','手機上怪怪的','mobile-native'],['jump','畫面會跳','fix-layout-shift'],['data','字一多就壞','break-ui'],['anim','動畫怪怪的','interrupt-ui']];
+const FIXES=[
+{id:'zoom',g:'phone',n:'點輸入框，畫面突然放大',q:'縮放 變大 iPhone 表單',p:1,a:'點輸入框',w:'iPhone 的 Safari 看到輸入框的字小於 16px，會自動放大，而且不會縮回來。不要用禁止縮放來解決，那會害需要放大的人看不清楚。',
+h:'<div class="c ph"><div class="pg"><b>訂位</b><p class="m">留下電話</p><div class="fk">0912</div><p class="m">會用簡訊通知</p></div></div>',s:PH+'.pg{transform-origin:0 60%;transition:transform .3s;white-space:nowrap}.fk{margin:6px 0;padding:8px 10px;border:1px solid var(--lc);border-radius:8px}.r .fk{border-color:var(--a);box-shadow:0 0 0 2px var(--a)}',b:'.fk{font-size:13px}.r .pg{transform:scale(1.5)}',x:'.fk{font-size:16px}',cb:'input { font-size: 13px }',cg:'input, select, textarea {\n  font-size: 16px; /* 最少 16px */\n}'},
+{id:'hover',g:'phone',n:'按過的按鈕一直亮著',q:'hover 卡住 變色 點完',p:1,a:'點一下',w:'手指沒有「滑過」這種動作，瀏覽器會把點過的東西當成一直滑在上面，直到點別的地方。',
+h:'<div class="c"><button class="q">加到清單</button></div>',s:'.c{display:grid;place-items:center;min-height:130px}.q{min-height:52px;padding:0 26px;border:1px solid var(--lc);border-radius:10px;background:var(--s);font-weight:700}.pd .q{transform:scale(.96)}',b:'.r .q{background:var(--a);color:var(--on)}',x:'',
+j:($,$$,root)=>{const c=$('.c');root.host.go=()=>{c.classList.remove('r');setTimeout(()=>c.classList.add('pd','r'),300);setTimeout(()=>c.classList.remove('pd'),480)}},cb:'.button:hover { background: blue }',cg:'@media (hover: hover) and (pointer: fine) {\n  .button:hover { background: blue }\n}\n.button:active { transform: scale(.97) }'},
+{id:'lag',g:'phone',n:'按了沒反應，慢半拍',q:'延遲 卡 遲鈍 點擊',i:'把兩邊的按鈕都按住不放，比比看',w:'壞的那邊，要等手指離開才變化。按下去的那一刻就該有反應。',
+h:'<div class="c"><button class="q">送出</button></div>',s:'.c{display:grid;place-items:center;min-height:130px}.q{min-height:60px;padding:0 40px;border:0;border-radius:12px;background:var(--a);color:var(--on);font-weight:700;transition:transform .12s ease-out}',b:'.k{transform:scale(.9)}',x:'.q{touch-action:manipulation}\n.q:active{transform:scale(.9)}',
+j:($,$$,root)=>{const q=$('.q');q.onclick=()=>{q.classList.add('k');setTimeout(()=>q.classList.remove('k'),180)}},cb:"button.onclick = () => {\n  // 放開才變化\n  button.classList.add('pressed')\n}",cg:'button {\n  touch-action: manipulation;\n  transition: transform .12s ease-out;\n}\nbutton:active { transform: scale(.97) }'},
+{id:'bar',g:'phone',n:'最下面的按鈕被網址列蓋住',q:'100vh 高度 底部 遮住',p:1,w:'手機的 100vh 是網址列收起來時的高度，剛打開時會比看得到的還高，底部就被蓋住。',
+h:'<div class="ph"><div class="pg"><b>結帳</b><p class="m">共 3 件</p></div><div class="bt">付款 890 元</div><div class="ur">example.com</div></div>',s:PH+'.bt{position:absolute;left:10px;right:10px;padding:10px;border-radius:8px;background:var(--a);color:var(--on);text-align:center;font-weight:700}.ur{position:absolute;inset:auto 0 0;height:42px;display:grid;place-items:center;background:var(--l);font-size:14px}',b:'.bt{bottom:8px}',x:'.bt{bottom:52px}',cb:'.app { height: 100vh }',cg:'.app { height: 100dvh }       /* 滿版的操作畫面 */\n.hero { min-height: 100svh }  /* 首頁主視覺 */'},
+{id:'notch',g:'phone',n:'標題被瀏海擋住',q:'iPhone 動態島 安全區 底部橫條',p:1,w:'讓畫面滿版後，瀏海和底部橫條的位置要自己留白。',
+h:'<div class="ph"><i class="no"></i><div class="hd"><b>我的行程與票券</b></div><div class="pg"><p class="m">今天沒有行程</p></div></div>',s:PH+'.no{position:absolute;z-index:1;top:0;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:0 0 14px 14px;background:var(--f)}.hd{background:var(--a);color:var(--on);text-align:center}',b:'.hd{padding:4px 10px 10px}',x:'.hd{padding:34px 10px 10px}',cb:'<meta name="viewport"\n  content="width=device-width, viewport-fit=cover">\n\n.header { padding-top: 0 }',cg:'<meta name="viewport"\n  content="width=device-width, viewport-fit=cover">\n\n.header { padding-top: env(safe-area-inset-top) }\n.bottom-bar { padding-bottom: env(safe-area-inset-bottom) }'},
+{id:'chain',g:'phone',n:'清單捲到底，後面整頁跟著捲',q:'捲動 穿透 彈窗 背景',i:'在裡面的清單一直往下捲，看外面會不會動',w:'裡面捲到底之後，瀏覽器會把捲動交給外層。',
+h:'<div class="o" tabindex="0"><p class="m">外面的頁面</p><div class="n" tabindex="0">'+['蘋果','香蕉','芒果','鳳梨','木瓜','西瓜','芭樂'].map(x=>'<p>'+x+'</p>').join('')+'</div>'+'<p class="m">外面的頁面</p>'.repeat(9)+'</div>',s:'.o{height:230px;overflow:auto;padding:12px;border:1px solid var(--l);border-radius:8px;background:var(--s)}.n{height:120px;overflow:auto;margin:8px 0;padding:8px 14px;border:2px solid var(--a);border-radius:8px}',b:'.n{overscroll-behavior:auto}',x:'.n{overscroll-behavior:contain}',cb:'.list { overflow: auto }',cg:'.list {\n  overflow: auto;\n  overscroll-behavior: contain;\n}'},
+{id:'select',g:'phone',n:'長按按鈕，選到上面的字',q:'反白 選取 複製',i:'在標籤的文字上拖曳看看',w:'按鈕和標籤是拿來按的，不是拿來選字的。但內文、地址、編號一定要能選。',
+h:'<div class="c"><div class="q" role="button" tabindex="0">有插座</div><div class="q" role="button" tabindex="0">可久坐</div></div>',s:'.c{display:flex;gap:10px;align-items:center;justify-content:center;min-height:130px}.q{padding:12px 20px;border:1px solid var(--lc);border-radius:24px;background:var(--s);cursor:pointer}',b:'.q{user-select:text}',x:'.q{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}',cb:'.chip { cursor: pointer }',cg:'.chip, button {\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-touch-callout: none;\n}'},
+{id:'image',g:'jump',n:'圖片一出現，字就往下掉',q:'圖片載入 跳動 CLS',a:'重新載入',w:'瀏覽器在圖片下載完之前，不知道它多高。寫上寬高，位置就會先留好。',
+h:'<div class="c"><b>週末市集</b><div class="im">'+PIC('#ffd9a3','#c46a37','#5b372d')+'</div><p>河濱公園，下午兩點開始。</p></div>',s:'.c{min-height:210px}.im{margin:8px 0;border-radius:8px;overflow:hidden}.im svg{display:block;width:100%;aspect-ratio:16/7;height:auto;visibility:hidden}.r .im svg{visibility:visible}',b:'.im svg{display:none}.r .im svg{display:block}',x:'.im{background:var(--l)}',cb:'<img src="market.jpg" alt="河濱市集">',cg:'<img src="market.jpg" alt="河濱市集"\n  width="1600" height="700">\n\nimg { max-width: 100%; height: auto }'},
+{id:'label',g:'jump',n:'按鈕換字，旁邊的被推開',q:'儲存中 寬度 變大',a:'按儲存',w:'按鈕寬度跟著字走，「儲存」變「儲存中」就變寬。把兩種字疊在同一格，寬度永遠是最長的那個。',
+h:'<div class="c"><button class="btn p"><span class="l1">儲存</span><span class="l2">儲存中，請稍候</span></button><button class="btn">取消</button></div>',s:'.c{display:flex;gap:10px;align-items:center;min-height:100px}',b:'.l2{display:none}.r .l1{display:none}.r .l2{display:inline}',x:'.btn.p{display:inline-grid}.p span{grid-area:1/1}.l2{visibility:hidden}.r .l1{visibility:hidden}.r .l2{visibility:visible}',cb:"button.textContent = '儲存中，請稍候'",cg:'<button>\n  <span>儲存</span>\n  <span data-off>儲存中，請稍候</span>\n</button>\n\nbutton { display: inline-grid }\nbutton > span { grid-area: 1 / 1 }\n[data-off] { visibility: hidden }'},
+{id:'error',g:'jump',n:'錯誤訊息把送出鈕往下推',q:'表單 驗證 點錯',a:'送出空白表單',w:'要按送出的時候，按鈕突然往下跑，就會按到別的東西。先留一行給錯誤訊息。',
+h:'<div class="c"><b>電子郵件</b><div class="fk"></div><p class="er">請填電子郵件</p><button class="btn p">送出</button></div>',s:'.c{min-height:170px}.fk{height:44px;margin:4px 0;border:1px solid var(--lc);border-radius:8px;background:var(--s)}.r .fk{border:2px solid var(--no)}.er{color:var(--no)}',b:'.er{display:none}.r .er{display:block}',x:'.er{min-height:28px;visibility:hidden}.r .er{visibility:visible}',cb:'.error { display: none }\n.error.show { display: block }',cg:'.error { min-height: 1.75em; visibility: hidden }\n.error.show { visibility: visible }'},
+{id:'count',g:'jump',n:'數字變多位，旁邊跟著抖',q:'計數 倒數 價格 跳動',a:'開始數',w:'9 變 10 會多一個字寬。先留好最多位數的空間，再讓每個數字一樣寬。',
+h:'<div class="c"><b class="n">8</b><span>人正在看</span></div>',s:'.c{display:flex;align-items:baseline;gap:8px;min-height:80px;font-size:20px}.n{font-size:36px;color:var(--a)}',b:'.n{font-variant-numeric:normal}',x:'.n{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}',
+j:($,$$,root)=>{let t;root.host.go=()=>{clearInterval(t);const L=[8,9,10,11,98,99,100,101,1002,99,8];let i=0;t=setInterval(()=>{if(i>=L.length||!$('.n'))return clearInterval(t);$('.n').textContent=L[i++]},320)}},cb:'.count { }',cg:'.count {\n  display: inline-block;\n  min-width: 4ch;\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}'},
+{id:'bold',g:'jump',n:'選到的頁籤變粗，其他被擠開',q:'粗體 tab 英文 移動',a:'換一個頁籤',w:'英文字變粗會變寬。偷偷放一份看不見的粗體字，把寬度先撐好。',
+h:'<div class="c"><span data-t="Overview">Overview</span><span data-t="Installation">Installation</span><span data-t="Pricing">Pricing</span></div>',s:'.c{display:flex;min-height:70px;align-items:center;font-family:Arial,sans-serif;font-size:17px}.c span{padding:8px 10px;border-right:1px solid var(--lc)}.c .on{font-weight:900;color:var(--a)}',b:'.c span{display:block}',x:'.c span{display:grid;justify-items:center}.c span::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:900}',
+j:($,$$,root)=>{let i=0;const S=$$('span'),f=()=>S.forEach((s,n)=>s.classList.toggle('on',n===i));f();root.host.go=()=>{let k=0;const t=setInterval(()=>{i=(i+1)%3;f();if(++k>2)clearInterval(t)},500)}},cb:'.tab.on { font-weight: 700 }',cg:'<button class="tab" data-text="Pricing">Pricing</button>\n\n.tab { display: inline-grid }\n.tab.on { font-weight: 700 }\n.tab::after {\n  content: attr(data-text);\n  font-weight: 700;\n  height: 0;\n  overflow: hidden;\n  visibility: hidden;\n}'},
+{id:'border',g:'jump',n:'滑過去，整排抖一下',q:'hover 邊框 位移',a:'滑過第一張',w:'滑過才加邊框，元素就變大。一開始就放透明邊框，滑過只換顏色。',
+h:'<div class="c"><div class="it">台北</div><div class="it">台中</div><div class="it">高雄</div></div>',s:'.c{min-height:170px}.it{padding:10px 14px;background:var(--s);margin-bottom:6px}',b:'.r .it:first-child{border:4px solid var(--a)}',x:'.it{border:4px solid transparent}.r .it:first-child{border-color:var(--a)}',cb:'.card:hover { border: 2px solid blue }',cg:'.card { border: 2px solid transparent }\n.card:hover { border-color: blue }'},
+{id:'late',g:'jump',n:'公告晚一步出現，內容被推下去',q:'橫幅 cookie 通知 點錯',a:'重新載入',w:'正要點第一項，公告才冒出來，就會點到公告。晚到的東西要浮在上面，不要插進中間。',
+h:'<div class="c"><div class="bn">春節期間暫停出貨</div><p>我的訂單</p><p>收藏清單</p><p>會員資料</p></div>',s:'.c{position:relative;min-height:210px}.c p{padding:11px 0;border-bottom:1px solid var(--l)}.bn{padding:10px 14px;border-radius:8px;background:var(--a);color:var(--on)}',b:'.bn{display:none}.r .bn{display:block}',x:'.bn{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(8px);transition:.2s ease-out}.r .bn{opacity:1;transform:none}',cb:'<main>\n  <div class="notice">…</div> <!-- 之後才插入 -->\n  …\n</main>',cg:'.notice {\n  position: fixed;\n  inset: auto 16px 16px;\n}'},
+{id:'skeleton',g:'jump',n:'載入完，下面的東西被擠走',q:'轉圈 loading 骨架',a:'重新載入',w:'載入中只放一個小轉圈，內容來了卻很高。載入中的樣子要和內容一樣大。',
+h:'<div class="c"><div class="sk"><i></i><i></i><i></i></div><div class="ct"><p>晨霧步道</p><p>夕陽稜線</p><p>湖邊營地</p></div><b>看更多路線</b></div>',s:'.c{min-height:190px}.ct{display:none}.ct p{height:44px;line-height:44px;border-bottom:1px solid var(--l)}.r .ct{display:block}.r .sk{display:none}.sk i{display:block;border-radius:6px;background:var(--l)}.c>b{display:block;padding-top:10px}',b:'.sk i{width:28px;height:28px;border-radius:50%}.sk i+i{display:none}',x:'.sk i{height:28px;margin:8px 0 16px;width:80%}.sk i:last-child{margin-bottom:8px}',cb:'{loading ? <Spinner /> : <List />}',cg:'{loading ? <ListSkeleton rows={3} /> : <List />}\n\n/* 每列高度和真的一樣 */\n.skeleton-row { height: 44px }'},
+{id:'scrollbar',g:'jump',n:'打開視窗，整頁往旁邊移',q:'捲軸 消失 modal 位移',a:'打開視窗',w:'打開視窗時把捲動鎖住，捲軸就消失，頁面變寬。先把捲軸的位置固定留著。',
+h:'<div class="c"><div class="hd"><b>商店</b><b>購物車</b></div>'+'<p>商品說明文字</p>'.repeat(12)+'</div>',s:'.c{height:200px;overflow-y:auto;border:1px solid var(--l);border-radius:8px;background:var(--s)}.c p{padding:6px 12px}.hd{display:flex;justify-content:space-between;padding:10px 12px;background:var(--b)}.r{overflow-y:hidden}',b:'.c{scrollbar-gutter:auto}',x:'.c{scrollbar-gutter:stable}',cb:'body.locked { overflow: hidden }',cg:'html { scrollbar-gutter: stable }\nbody.locked { overflow: hidden }'},
+{id:'email',g:'data',n:'信箱太長，衝出框外',q:'網址 英文 溢出 按鈕不見',w:'英文信箱和網址中間沒有空格，瀏覽器找不到地方換行，還會把右邊的按鈕擠出去。',
+h:'<div class="w"><i class="av">B</i><div class="t"><b>Bartholomew</b><span class="m">bartholomew.fitzgerald.billing@northwindindustries.example.com</span></div><button class="ib" aria-label="更多">'+I('more')+'</button></div>',s:'.w{display:flex;align-items:center;gap:10px;max-width:330px;margin:auto;padding:12px;border:1px solid var(--l);border-radius:10px;background:var(--s);overflow:hidden}.av{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--a);color:var(--on);font-style:normal}.t{flex:1;display:grid}.w .ib{flex:none;border:1px solid var(--lc)}',b:'.w .t{min-width:auto}',x:'.w .t{min-width:0;overflow-wrap:anywhere}',cb:'.text { flex: 1 }',cg:'.text {\n  flex: 1;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}'},
+{id:'avatar',g:'data',n:'圓形頭像被壓扁',q:'橢圓 變形 圖示',w:'同一列空間不夠時，頭像也會被壓縮。固定大小的東西要設成不准縮。',
+h:'<div class="w"><i class="av">亞</i><div class="t"><b>'+LN+'</b><br>資深產品設計工程師，平台基礎建設與跨部門協作小組</div></div>',s:'.w{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--l);border-radius:10px;background:var(--s)}.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--a);color:var(--on);font-style:normal}',b:'.av{flex-shrink:1}',x:'.av{flex-shrink:0}',cb:'.avatar { width: 48px; height: 48px }',cg:'.avatar {\n  width: 48px;\n  height: 48px;\n  flex-shrink: 0;\n}'},
+{id:'badge',g:'data',n:'小標籤被擠成好幾行',q:'狀態 徽章 換行',w:'名字太長時，標籤也跟著縮。先決定誰讓步：標籤不換行，名字換行。',
+h:'<div class="w"><b>能高越嶺國家步道東段與天池山莊支線</b><span class="bg">等待確認</span></div>',s:'.w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--l);border-radius:10px;background:var(--s)}.bg{padding:3px 10px;border-radius:16px;background:var(--a);color:var(--on);font-size:14px}',b:'.w b{flex:none;width:calc(100% - 62px)}.bg{flex:0 1 auto}',x:'.bg{flex:none;white-space:nowrap}',cb:'.badge { padding: 3px 10px }',cg:'.badge {\n  padding: 3px 10px;\n  flex-shrink: 0;\n  white-space: nowrap;\n}'},
+{id:'filename',g:'data',n:'檔名被切掉，分不出哪一版',q:'刪節號 省略 截斷 版本',w:'差別在最後面，卻只切後面。把檔名分兩段，只縮前面，留下版本和副檔名。',
+h:'<div class="w">'+['v11.pdf','v12-最終版.pdf'].map(x=>'<div class="f"><span class="a">第三季董事會簡報與營運檢討報告</span><span class="z">'+x+'</span></div>').join('')+'</div>',s:'.f{display:flex;padding:12px;margin-bottom:8px;border:1px solid var(--l);border-radius:8px;background:var(--s);overflow:hidden;white-space:nowrap}.w{max-width:300px}',b:'.f{display:block;text-overflow:ellipsis}',x:'.a{overflow:hidden;text-overflow:ellipsis}.z{flex:none}',cb:'.name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}',cg:'<span class="name">\n  <span class="head">第三季董事會簡報</span>\n  <span class="tail">v12.pdf</span>\n</span>\n\n.name { display: flex; white-space: nowrap }\n.head { overflow: hidden; text-overflow: ellipsis }\n.tail { flex: none }'},
+{id:'interrupt',g:'anim',n:'選單開到一半關掉，會閃一下',q:'中斷 跳 重新開始 keyframes',a:'開到一半就關',w:'keyframes 每次都從頭播，不管現在開到哪。transition 會從目前的位置接著走。示範放慢了，比較看得清楚。',
+h:'<div class="c"><div class="q">選單</div><div class="mn"><p>編輯</p><p>複製</p><p>刪除</p></div></div>',s:'.c{min-height:210px}.q{display:inline-block;padding:8px 16px;margin-bottom:8px;border:1px solid var(--lc);border-radius:8px;background:var(--s)}.mn{width:160px;padding:8px 14px;border:1px solid var(--l);border-radius:8px;background:var(--s);box-shadow:0 8px 20px #0002;opacity:0}.mn p{padding:6px 0}',b:'.z .mn{animation:cl .8s both}.z.r .mn{animation:op .8s both}@keyframes op{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}@keyframes cl{from{opacity:1;transform:none}to{opacity:0;transform:translateY(40px)}}',x:'.mn{transform:translateY(40px);transition:opacity .8s,transform .8s}.r .mn{opacity:1;transform:none}',
+j:($,$$,root)=>{const c=$('.c');root.host.go=()=>{c.classList.add('z','r');setTimeout(()=>c.classList.remove('r'),300)}},cb:'.menu.open  { animation: open .2s }\n.menu.close { animation: close .2s }',cg:'.menu {\n  opacity: 0;\n  transform: translateY(8px);\n  transition: opacity .2s, transform .2s;\n}\n.menu.open { opacity: 1; transform: none }'},
+{id:'easein',g:'anim',n:'選單打開感覺很鈍',q:'慢 曲線 ease-in 遲鈍',a:'打開選單',w:'ease-in 一開始很慢，剛好是人正盯著看的時候。改用 ease-out，一開始就動，最後才慢下來。',
+h:'<div class="c"><div class="q">選單</div><div class="mn"><p>編輯</p><p>複製</p><p>刪除</p></div></div>',s:'.c{min-height:200px}.q{display:inline-block;padding:8px 16px;margin-bottom:8px;border:1px solid var(--lc);border-radius:8px;background:var(--s)}.mn{width:160px;padding:8px 14px;border:1px solid var(--l);border-radius:8px;background:var(--s);opacity:0;transform:scale(.9);transform-origin:20px 0}.mn p{padding:6px 0}.r .mn{opacity:1;transform:none}',b:'.r .mn{transition:.5s ease-in}',x:'.r .mn{transition:.2s cubic-bezier(.23,1,.32,1)}',cb:'.menu { transition: .5s ease-in }',cg:'.menu {\n  transition: opacity .2s, transform .2s;\n  transition-timing-function: cubic-bezier(.23, 1, .32, 1);\n}'},
+{id:'block',g:'anim',n:'視窗關了，後面還點不到',q:'遮罩 擋住 點不了',a:'關閉視窗',i:'按「關閉視窗」後，馬上連點兩邊的加一',w:'視窗在淡出時，看起來快不見了，其實還擋在上面。開始關的那一刻，就讓它不能接點擊。示範放慢成 2 秒。',
+h:'<div class="c"><button class="btn">加一</button><b class="n">0</b><div class="ov"></div></div>',s:'.c{position:relative;display:flex;align-items:center;justify-content:center;gap:20px;min-height:150px}.n{font-size:32px;min-width:2ch}.ov{position:absolute;inset:0;border-radius:8px;background:var(--f);opacity:0;visibility:hidden}.o .ov{opacity:.6;visibility:visible}.r .ov{transition:opacity 2s,visibility 2s}',b:'.ov{pointer-events:auto}',x:'.r .ov{pointer-events:none}',
+j:($,$$,root)=>{const c=$('.c'),n=$('.n');$('.btn').onclick=()=>n.textContent=+n.textContent+1;root.host.go=()=>{c.classList.remove('r');c.classList.add('o');n.textContent=0;setTimeout(()=>{c.classList.add('r');c.classList.remove('o')},350)}},cb:'.overlay.closing { opacity: 0 }',cg:'.overlay.closing {\n  opacity: 0;\n  pointer-events: none;\n}'}
+];
+
+// 動畫名詞：[中文, 英文, 說明, 別種說法, 元件編號, 每個方塊的關鍵影格, {d 毫秒,e 曲線,g 間隔,c 版面}]
+const EO='cubic-bezier(.23,1,.32,1)',T=(...a)=>a.map(x=>({transform:x})),OP=(...a)=>a.map(x=>({opacity:x}));
+const WORDG=['出現和消失','移動和變形','換畫面','回應操作','一直在動','讓動作更活'];
+const WORDS=[
+[0,'淡入','Fade in','慢慢變清楚','漸漸出現 浮現','',[OP(0,1)],{d:700}],
+[0,'滑入','Slide in','從旁邊滑進來','飛進來 側邊進來','ov-drawer',[T('translateX(-160px)','none')],{d:500}],
+[0,'放大進場','Scale in','從小一點變成原本大小','長出來 變大出現','ov-popover',[[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}]],{d:400}],
+[0,'彈入','Pop in','衝過頭一點再回來','彈一下跑出來 蹦出來 啵一下','',[[{transform:'scale(.3)',opacity:0},{transform:'scale(1.18)',opacity:1,offset:.6},{transform:'none'}]],{d:450}],
+[0,'揭開','Reveal','像拉開布幕，一點一點露出來','遮罩 拉開 擦出來','',[[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}]],{d:800,e:'ease-in-out'}],
+[0,'依序出現','Stagger','一個接一個出來','輪流 一個一個 瀑布','mo-stagger',Array(4).fill([{transform:'translateY(18px)',opacity:0},{transform:'none',opacity:1}]),{d:400,g:90}],
+[0,'從按鈕長出來','Origin-aware animation','從點的地方展開，不是從中間','從角落 從點的位置','ov-popover',[[{transform:'scale(.1)',opacity:0,transformOrigin:'0 0'},{transform:'none',opacity:1,transformOrigin:'0 0'}]],{d:450}],
+[1,'旋轉','Rotate','繞著一個點轉','轉圈','fb-spinner',[T('none','rotate(180deg)')],{d:700,e:'ease-in-out'}],
+[1,'歪斜','Skew','方形被推成平行四邊形','斜掉 傾斜','',[T('none','skewX(-22deg)','none')],{d:900,e:'ease-in-out',c:'bx'}],
+[1,'翻面','Flip','像翻牌一樣轉到背面','翻牌 翻轉 3D','mo-flip',[T('perspective(300px)','perspective(300px) rotateY(180deg)')],{d:800,e:'ease-in-out'}],
+[1,'變形','Morph','一個形狀變成另一個','方的變圓 動態島','mo-icon',[[{borderRadius:'10px',width:'52px'},{borderRadius:'26px',width:'150px'}]],{d:600,c:'bx'}],
+[1,'版面動畫','Layout animation','位置變了，滑過去而不是跳過去','重新排列 補位','mo-sort',[T('translateX(64px)','none'),T('translateX(-64px)','none')],{d:500}],
+[1,'預備動作','Anticipation','先往後縮一下，再衝出去','蓄力 起跑','',[T('translateX(-50px)','translateX(-72px)','translateX(50px)')],{d:800,e:'ease-in-out'}],
+[1,'擠壓拉伸','Squash & stretch','落地壓扁、跳起拉長，看起來有重量','果凍 彈跳 變扁','',[[{transform:'translateY(-34px) scale(.92,1.1)'},{transform:'translateY(12px) scale(1.25,.7)',offset:.5},{transform:'translateY(-34px) scale(.92,1.1)'}]],{d:700,e:'ease-in-out',n:2}],
+[2,'交叉淡化','Crossfade','舊的淡出，新的同時淡入','換圖 融合','',[OP(1,0),OP(0,1)],{d:900,c:'st'}],
+[2,'小圖變大圖','Shared element transition','同一張圖從清單長成內頁','點圖放大 接續','mo-shared',[T('translate(-60px,-14px) scale(.5)','scale(1.5)')],{d:600}],
+[2,'有方向的換頁','Direction-aware transition','下一頁往左走，上一頁往右走','左右滑 換頁','fm-wizard',[T('none','translateX(-190px)'),T('translateX(190px)','none')],{d:600,c:'st'}],
+[2,'捲動出現','Scroll reveal','捲到才出來','往下滑 出現','mo-reveal',[[{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}]],{d:700}],
+[2,'視差','Parallax','遠的慢、近的快','有深度 背景慢慢動','mo-parallax',[T('translateY(12px)','translateY(-4px)'),T('translateY(34px)','translateY(-26px)')],{d:1200,e:'linear'}],
+[3,'按壓回饋','Press feedback','按下去縮一點點','按下去 凹下去','mo-press',[T('none','scale(.86)','none')],{d:350}],
+[3,'漣漪','Ripple','從點的地方擴散一圈','水波 圈圈擴散','',[[{boxShadow:'0 0 0 0 #c9301f88'},{boxShadow:'0 0 0 34px #c9301f00'}]],{d:700,c:'bx'}],
+[3,'滑掉關閉','Swipe to dismiss','手指一撥就不見','撥掉 滑走','mo-swipe',[[{transform:'none',opacity:1},{transform:'translateX(150px)',opacity:0}]],{d:500}],
+[3,'回彈','Rubber-banding','拉過頭會彈回來','橡皮筋 拉到底','mo-rubber',[T('none','translateX(44px)','none')],{d:800}],
+[3,'搖晃','Shake','左右晃，表示不對','搖頭 抖動 錯誤','mo-shake',[T('none','translateX(-12px)','translateX(10px)','translateX(-6px)','none')],{d:420,e:'linear'}],
+[3,'長按填滿','Hold to confirm','按住時慢慢填滿','按住 進度','btn-hold',[[{backgroundSize:'0 100%'},{backgroundSize:'100% 100%'}]],{d:1100,e:'linear',c:'fi'}],
+[4,'跑馬燈','Marquee','一直往旁邊走','走馬燈 橫移 循環','mo-marquee',Array(4).fill(T('none','translateX(-64px)')),{d:900,e:'linear',n:3}],
+[4,'呼吸','Pulse','慢慢變大又變小','一閃一閃 心跳','',[T('none','scale(1.18)','none')],{d:900,e:'ease-in-out',n:2}],
+[4,'漂浮','Float','輕輕上下飄','飄 浮著','',[T('none','translateY(-14px)','none')],{d:1500,e:'ease-in-out',n:2}],
+[4,'繞圈','Orbit','繞著中心轉','公轉 衛星','',[T('rotate(0) translateX(34px) scale(.5)','rotate(360deg) translateX(34px) scale(.5)')],{d:1400,e:'linear'}],
+[4,'微光','Shimmer','一道光掃過去，表示在載入','閃光 骨架 載入','fb-skeleton',[[{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0'}]],{d:1000,e:'linear',c:'sm',n:2}],
+[5,'彈簧','Spring','像彈簧，會晃幾下才停','Q彈 有彈性','mo-spring',[T('translateX(-70px)','translateX(16px)','translateX(-8px)','translateX(3px)','none')],{d:900}],
+[5,'打字機','Typewriter','字一個一個打出來','逐字 打字','mo-type',[[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}]],{d:1000,e:'steps(6)',c:'tx'}],
+[5,'線條描繪','Line drawing','像用筆畫出來','手繪 簽名 畫線','mo-draw',[[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}]],{d:900,e:'ease-in-out',c:'ln'}],
+[5,'數字滾動','Number ticker','數字一路跑到目標','數字跑 累加','mo-count',[T('translateY(0)','translateY(-75%)')],{d:900,e:'ease-in-out',c:'nu'}]
+];
+
+// 已安裝的 skill（2026-12-26）：[名稱, 用途]，m 是要自己輸入 /名稱 才會用的
+const INST={
+'emilkowalski/skills':[['animate','做一個網頁動畫'],['choreograph','好幾個東西一起動，安排先後'],['gestures','拖曳、滑動、底部面板'],['animation-performance','動畫卡卡的，找原因'],['remove-animations','動畫太多，拿掉不需要的'],['find-animation-opportunities','找哪裡值得加動畫'],['improve-animations','整個網站的動畫體檢'],['review-animations','嚴格檢查剛寫的動畫','m'],['animation-vocabulary','說不出效果的名字時用'],['interrupt-ui','動畫中途打斷會不會跳'],['fix-layout-shift','畫面會跳，找出原因並修好'],['break-ui','用極端資料測版面'],['mobile-native','讓網頁在手機上更順'],['apple-design','蘋果風格的介面和動作'],['emil-design-eng','整體介面打磨'],['ui-research','先研究別人怎麼做'],['prototype','一次做幾個版本讓你挑','m'],['pick-ui-library','挑現成套件','m'],['learn-taste','把你的修改意見整理成規則','m'],['ask-emil','不知道用哪個時問它','m'],['ask-sonner','Sonner 通知套件的用法'],['animate-expo','手機 App（Expo）動畫'],['write-swift','寫 iPhone 程式']],
+'jakubkrehel/make-interfaces-feel-better':[['make-interfaces-feel-better','介面怪怪的，修小地方']],
+'carmahhawwari/ui-design-brain':[['ui-design-brain','做網頁時查 60 多種元件的做法']]
+};
